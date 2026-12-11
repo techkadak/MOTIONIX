@@ -1,0 +1,101 @@
+# ==============================================================================
+# MOTIONIX .gitignore
+# Android / Kotlin / Gradle / NDK / CMake / Firebase / IDE / Secrets Protection
+# ==============================================================================
+
+# --- Secrets, Signing Keys & Firebase Credentials (NEVER COMMIT) ---
+google-services.json
+**/google-services.json
+firebase-adminsdk*.json
+service-account*.json
+*.jks
+*.keystore
+*.p12
+*.pem
+*.key
+keystore.properties
+signing.properties
+secrets.properties
+local.properties
+.env
+.env.*
+!.env.example
+
+# --- Gradle & Build Artifacts ---
+.gradle/
+build/
+**/build/
+out/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+*.jar
+*.aar
+captures/
+.navigation/
+
+# --- Android Studio / IntelliJ IDEA ---
+.idea/
+*.iml
+*.ipr
+*.iws
+.DS_Store
+.shelf/
+workspace.xml
+tasks.xml
+usage.statistics.xml
+dictionaries/
+libraries/
+
+# --- Kotlin / KSP / Compose Compiler Metrics ---
+.kotlin/
+compose-reports/
+compose-metrics/
+
+# --- C++ / NDK / CMake / Native Binaries ---
+.cxx/
+.externalNativeBuild/
+obj/
+*.so
+*.a
+*.o
+*.d
+
+# --- Profiling, Benchmarks & Test Outputs ---
+*.hprof
+*.trace
+*.perfetto-trace
+baselineProfile/generated/
+benchmark/outputs/
+androidTest-results/
+test-results/
+reports/
+
+# --- Large Media, Models & Scratch Test Assets ---
+*.mp4
+*.mov
+*.mkv
+*.avi
+*.webm
+*.wav
+*.flac
+*.mp3
+*.aac
+*.tflite
+*.onnx
+*.bin
+*.gguf
+!assets/**/*.md
+!screenshots/**/*.md
+
+# --- VS Code / Editors / OS Noise ---
+.vscode/
+*.swp
+*.swo
+*~
+Thumbs.db
+desktop.ini
+__pycache__/
+*.pyc

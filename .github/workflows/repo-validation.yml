@@ -1,0 +1,238 @@
+name: Repository & Documentation Validation
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  validate-repository:
+    name: Validate Structure, Specs, Links & Secrets Hygiene
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Validate required repository structure & root files
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import sys
+
+          required_files = [
+              "README.md",
+              "LICENSE",
+              "CONTRIBUTING.md",
+              "CODE_OF_CONDUCT.md",
+              "CHANGELOG.md",
+              "ROADMAP.md",
+              "SECURITY.md",
+              ".gitignore",
+              ".github/PULL_REQUEST_TEMPLATE.md",
+              ".github/ISSUE_TEMPLATE/config.yml",
+              ".github/ISSUE_TEMPLATE/bug_report.md",
+              ".github/ISSUE_TEMPLATE/feature_request.md",
+              ".github/ISSUE_TEMPLATE/documentation_issue.md",
+          ]
+
+          required_dirs = [
+              "docs",
+              "architecture",
+              "features",
+              "ui-ux",
+              "video-engine",
+              "rendering-engine",
+              "motion-graphics",
+              "effects-library",
+              "transitions",
+              "color-grading",
+              "audio-engine",
+              "ai-studio",
+              "firebase",
+              "export-engine",
+              "testing",
+              "assets",
+              "screenshots",
+              ".github/ISSUE_TEMPLATE",
+              ".github/workflows",
+          ]
+
+          errors = []
+          for f in required_files:
+              if not pathlib.Path(f).is_file():
+                  errors.append(f"Missing required file: {f}")
+
+          for d in required_dirs:
+              p = pathlib.Path(d)
+              if not p.is_dir():
+                  errors.append(f"Missing required directory: {d}")
+              elif not any(p.iterdir()):
+                  errors.append(f"Directory is empty (not tracked properly): {d}")
+
+          if errors:
+              for e in errors:
+                  print(f"ERROR: {e}")
+              sys.exit(1)
+          print(f"OK: All {len(required_files)} required files and {len(required_dirs)} directories verified.")
+          PY
+
+      - name: Validate feature specification completeness (10 mandatory sections)
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          feature_files = sorted(
+              p for p in pathlib.Path("features").glob("*.md")
+              if p.name != "README.md"
+          )
+
+          if len(feature_files) < 20:
+              print(f"ERROR: Expected at least 20 detailed feature specs, found {len(feature_files)}")
+              sys.exit(1)
+
+          required_sections = [
+              r"^##\s+1\.\s+Feature Name",
+              r"^##\s+2\.\s+Purpose",
+              r"^##\s+3\.\s+Complete Functionality",
+              r"^##\s+4\.\s+User Interaction",
+              r"^##\s+5\.\s+UI Requirements",
+              r"^##\s+6\.\s+Technical Implementation",
+              r"^##\s+7\.\s+Dependencies",
+              r"^##\s+8\.\s+Performance Considerations",
+              r"^##\s+9\.\s+Testing Requirements",
+              r"^##\s+10\.\s+Completion Criteria",
+          ]
+
+          errors = []
+          for path in feature_files:
+              text = path.read_text(encoding="utf-8")
+              for pattern in required_sections:
+                  if not re.search(pattern, text, re.MULTILINE | re.IGNORECASE):
+                      errors.append(f"{path}: missing section matching '{pattern}'")
+
+          if errors:
+              for e in errors:
+                  print(f"ERROR: {e}")
+              sys.exit(1)
+          print(f"OK: Verified all 10 mandatory sections across {len(feature_files)} feature specifications.")
+          PY
+
+      - name: Validate Markdown relative links and fenced code blocks
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          md_files = sorted(pathlib.Path(".").rglob("*.md"))
+          link_pattern = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
+          fence_pattern = re.compile(r"^```")
+
+          errors = []
+          link_count = 0
+
+          for md in md_files:
+              lines = md.read_text(encoding="utf-8").splitlines()
+              in_fence = False
+              for idx, line in enumerate(lines, start=1):
+                  if fence_pattern.match(line.strip()):
+                      in_fence = not in_fence
+                      continue
+                  if in_fence:
+                      continue
+                  # Strip inline code spans before scanning links
+                  cleaned = re.sub(r"`[^`]*`", "", line)
+                  for match in link_pattern.finditer(cleaned):
+                      raw_target = match.group(1).strip().split()[0]
+                      if raw_target.startswith(("http://", "https://", "mailto:", "#")):
+                          continue
+                      link_count += 1
+                      target_path_str = raw_target.split("#", 1)[0]
+                      if not target_path_str:
+                          continue
+                      resolved = (md.parent / target_path_str).resolve()
+                      repo_root = pathlib.Path(".").resolve()
+                      try:
+                          resolved.relative_to(repo_root)
+                      except ValueError:
+                          errors.append(f"{md}:{idx}: link escapes repository root -> {raw_target}")
+                          continue
+                      if not resolved.exists():
+                          errors.append(f"{md}:{idx}: broken relative link -> {raw_target}")
+
+              if in_fence:
+                  errors.append(f"{md}: unclosed Markdown code fence (```)")
+
+          if errors:
+              for e in errors:
+                  print(f"ERROR: {e}")
+              sys.exit(1)
+          print(f"OK: Validated {len(md_files)} Markdown files and {link_count} relative links with zero errors.")
+          PY
+
+      - name: Validate YAML syntax in .github workflows and templates
+        run: |
+          ruby -ryaml -e '
+            files = Dir.glob(".github/**/*.{yml,yaml}")
+            files.each do |f|
+              YAML.safe_load(File.read(f), aliases: true)
+              puts "Valid YAML: #{f}"
+            end
+          '
+
+      - name: Secrets and credentials hygiene scan
+        run: |
+          python3 - <<'PY'
+          import pathlib
+          import re
+          import sys
+
+          forbidden_filenames = {
+              "google-services.json",
+              "keystore.properties",
+              "signing.properties",
+              "secrets.properties",
+              "local.properties",
+          }
+          forbidden_suffixes = (".jks", ".keystore", ".p12", ".pem", ".key")
+          secret_patterns = [
+              ("Google API Key", re.compile(r"AIza[0-9A-Za-z\-_]{35}")),
+              ("Private Key Block", re.compile(r"-----BEGIN (?:RSA |EC |DSA |OPENSSH |PGP )?PRIVATE KEY-----")),
+              ("GitHub Token", re.compile(r"\b(?:ghp|gho|ghu|ghs|ghr)_[A-Za-z0-9]{20,}\b")),
+              ("AWS Access Key", re.compile(r"\bAKIA[0-9A-Z]{16}\b")),
+          ]
+
+          errors = []
+          for path in pathlib.Path(".").rglob("*"):
+              if ".git" in path.parts or not path.is_file():
+                  continue
+              if path.name in forbidden_filenames or path.suffix.lower() in forbidden_suffixes:
+                  errors.append(f"Forbidden secret/credential file committed: {path}")
+                  continue
+              try:
+                  content = path.read_text(encoding="utf-8")
+              except UnicodeDecodeError:
+                  continue
+              for label, regex in secret_patterns:
+                  if regex.search(content):
+                      errors.append(f"Potential {label} detected in {path}")
+
+          if errors:
+              for e in errors:
+                  print(f"SECURITY ERROR: {e}")
+              sys.exit(1)
+          print("OK: Secrets hygiene scan passed with zero findings.")
+          PY
