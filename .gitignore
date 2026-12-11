@@ -32,6 +32,7 @@ out/
 *.dex
 *.class
 *.jar
+!gradle/wrapper/gradle-wrapper.jar
 *.aar
 captures/
 .navigation/
@@ -80,6 +81,7 @@ reports/
 *.avi
 *.webm
 *.wav
+!app/src/main/assets/**/*.wav
 *.flac
 *.mp3
 *.aac

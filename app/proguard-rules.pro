@@ -1,0 +1,3 @@
+-keep class com.motionix.studio.core.projectmodel.** { *; }
+-keep class com.motionix.studio.core.updater.** { *; }
+-keepattributes *Annotation*

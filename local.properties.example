@@ -1,0 +1,7 @@
+# Copy this file to local.properties (gitignored) and configure paths for your machine.
+# Never commit local.properties or signing/API secrets to Git.
+
+sdk.dir=/path/to/Android/Sdk
+
+# Optional local Termux ARM64 aapt2 override (leave commented on desktop/CI):
+# android.aapt2FromMavenOverride=/data/user/0/ai.antigem/files/usr/bin/aapt2

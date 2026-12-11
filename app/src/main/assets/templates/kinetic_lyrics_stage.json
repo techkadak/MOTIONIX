@@ -1,0 +1,147 @@
+{
+  "id": "kinetic_lyrics",
+  "title": "Kinetic Typography Stage",
+  "category": "Typography",
+  "author": "Rohit Saini / MOTIONIX",
+  "license": "Apache-2.0",
+  "slots": [
+    {
+      "slotId": "slot_1",
+      "label": "Opening Clip",
+      "expectedType": "VIDEO",
+      "requiredDurationUs": 3000000,
+      "targetClipId": "tpl_clip_1"
+    },
+    {
+      "slotId": "slot_2",
+      "label": "Main Highlight",
+      "expectedType": "VIDEO",
+      "requiredDurationUs": 3500000,
+      "targetClipId": "tpl_clip_2"
+    }
+  ],
+  "project": {
+    "id": "proj_kinetic_lyrics",
+    "title": "Kinetic Typography Stage",
+    "mode": "VIDEO",
+    "schemaVersion": 1,
+    "settings": {
+      "aspectRatio": "PORTRAIT_4_5",
+      "width": 1080,
+      "height": 1350,
+      "fps": 30.0,
+      "audioSampleRateHz": 48000,
+      "colorSpace": "Rec.709",
+      "previewQuality": "AUTO",
+      "snappingEnabled": true,
+      "rippleModeEnabled": true
+    },
+    "assets": {},
+    "tracks": [
+      {
+        "id": "track_v1",
+        "name": "Main Video",
+        "type": "MAIN_VIDEO",
+        "zIndex": 0,
+        "colorLabelArgb": 4281223805,
+        "isMuted": false,
+        "isSolo": false,
+        "isLocked": false,
+        "isVisible": true,
+        "heightScale": 1.0,
+        "volume": 1.0,
+        "clips": [
+          {
+            "id": "tpl_clip_1",
+            "clipType": "SHAPE",
+            "name": "Slot 1: Opening Clip",
+            "sourceInUs": 0,
+            "sourceOutUs": 3000000,
+            "timelineStartUs": 0,
+            "timelineDurationUs": 3000000,
+            "assetDurationUs": 3000000,
+            "shapeSpec": {
+              "kind": "ROUNDED_RECT",
+              "fillColorArgb": 4280234829,
+              "widthNorm": 0.9,
+              "heightNorm": 0.9
+            },
+            "colorGrade": {
+              "creativeLutId": "05_bleach_bypass.cube",
+              "creativeLutIntensity": 0.75
+            },
+            "effects": [
+              {
+                "id": "fx1",
+                "effectId": "vhs_retro",
+                "name": "vhs_retro",
+                "enabled": true,
+                "intensity": 0.45
+              }
+            ],
+            "transitionOut": {
+              "id": "tr1",
+              "transitionId": "whip_pan",
+              "name": "Whip Pan",
+              "durationUs": 450000
+            }
+          },
+          {
+            "id": "tpl_clip_2",
+            "clipType": "SHAPE",
+            "name": "Slot 2: Main Highlight",
+            "sourceInUs": 0,
+            "sourceOutUs": 3500000,
+            "timelineStartUs": 3000000,
+            "timelineDurationUs": 3500000,
+            "assetDurationUs": 3500000,
+            "shapeSpec": {
+              "kind": "ROUNDED_RECT",
+              "fillColorArgb": 4284169100,
+              "widthNorm": 0.9,
+              "heightNorm": 0.9
+            },
+            "colorGrade": {
+              "creativeLutId": "05_bleach_bypass.cube",
+              "creativeLutIntensity": 0.8
+            }
+          }
+        ]
+      },
+      {
+        "id": "track_t1",
+        "name": "Titles",
+        "type": "TEXT",
+        "zIndex": 2,
+        "colorLabelArgb": 4288305694,
+        "isMuted": false,
+        "isSolo": false,
+        "isLocked": false,
+        "isVisible": true,
+        "heightScale": 1.0,
+        "volume": 1.0,
+        "clips": [
+          {
+            "id": "tpl_txt_1",
+            "clipType": "TEXT",
+            "name": "Headline",
+            "sourceInUs": 0,
+            "sourceOutUs": 2800000,
+            "timelineStartUs": 200000,
+            "timelineDurationUs": 2800000,
+            "assetDurationUs": 2800000,
+            "textSpec": {
+              "text": "MOTIONIX TYPE",
+              "fontAssetName": "Orbitron-Bold.ttf",
+              "fontSizeSp": 46.0,
+              "inAnimation": "SCALE_POP",
+              "inDurationUs": 450000
+            }
+          }
+        ]
+      }
+    ],
+    "markers": [],
+    "captions": []
+  }
+}

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MOTIONIX</string>
+    <string name="tagline">Pro Video, VFX, Motion Graphics &amp; AI Studio</string>
+    <string name="creator_credit_name">Rohit Saini</string>
+    <string name="creator_credit_role">Creator &amp; Founder — Tech Kadak / MOTIONIX</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_projects">Projects</string>
+    <string name="nav_templates">Templates</string>
+    <string name="nav_assets">Effects &amp; Assets</string>
+    <string name="nav_ai">AI Studio</string>
+    <string name="nav_settings">Settings</string>
+    <string name="offline_ready">100% Offline Ready</string>
+</resources>

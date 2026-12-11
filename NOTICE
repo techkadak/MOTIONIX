@@ -1,0 +1,22 @@
+MOTIONIX
+Copyright 2026 Rohit Saini / Tech Kadak / MOTIONIX Contributors
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+
+This software includes third-party open-source dependencies and creative assets:
+- AndroidX / Jetpack Compose / Media3 / Room / DataStore / Hilt (Apache License 2.0)
+- Kotlin Standard Library & Coroutines & Serialization (Apache License 2.0)
+- Square OkHttp & Coil Image Loader (Apache License 2.0)
+- Airbnb Lottie Android / Lottie Compose (Apache License 2.0)
+- Open-Source Typography in app/src/main/assets/fonts/ (SIL Open Font License 1.1 / Apache 2.0)
+- Original MOTIONIX .cube 3D LUTs, procedural GLSL shaders, and synthesized SFX (Apache License 2.0)

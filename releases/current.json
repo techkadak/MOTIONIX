@@ -1,0 +1,15 @@
+{
+  "version": "1.0.0",
+  "versionCode": 10000,
+  "apkUrl": "https://github.com/techkadak/MOTIONIX/releases/download/v1.0.0/MOTIONIX-v1.0.0.apk",
+  "size": 0,
+  "notes": "MOTIONIX v1.0.0 initial production foundation release — 15 Full Studio UI Themes, OpenGL ES 3.0+ GPU engine, 3D LUTs, Multitrack Audio DSP, On-Device AI Studio & In-App Self-Updater.",
+  "whatsNew": [
+    "15 Full Studio UI Themes with custom typography including Cyberpunk 2099 & AMOLED",
+    "Professional Multitrack Timeline, Keyframes & OpenGL ES 3.0+ VFX/Transitions",
+    "Color Grading Wheels, RGB Curves, 12 3D .cube LUTs & Real-Time Scopes",
+    "Multitrack Audio DSP, Voiceover Studio, Auto-Ducking & Beat Markers",
+    "100% On-Device AI Studio (Silence Cut, Scene Split, Auto-Reframe, Offline TTS)",
+    "Direct In-App Self-Updater with What's New Changelog & APK Installer"
+  ]
+}
